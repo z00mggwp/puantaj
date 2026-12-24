@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Puantaj — aylık puantaj cetveli</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="yazdirma-yok">
+  <h1>Puantaj</h1>
+  <p>Aylık puantaj cetvelini doldurun, toplamlar kendiliğinden çıksın; Excel olarak muhasebeciye gönderin.
+  Üyelik yok, personel bilgileri bu tarayıcıda kalır.</p>
+</header>
+<main>
+  <div class="satir yazdirma-yok">
+    <label>İşyeri <input id="isyeri"></label>
+    <label>Ay <input type="month" id="ay"></label>
+    <button type="button" id="ornek">Örnekle dene</button>
+  </div>
+  <p class="yazdirma-yok">Resmi tatil ve bayram için gün başlığına tıklayın. Dini bayramlar elle işaretlenir.</p>
+  <p class="yazdirma-yok"><label>Personel ekle (her satıra bir ad)<br><textarea id="adlar" rows="3" cols="30"></textarea></label><br>
+    <button type="button" id="ekle">Ekle</button></p>
+  <h2 id="baslik"></h2>
+  <p id="hata" role="alert" hidden></p>
+  <div class="kaydir"><table id="cetvel"></table></div>
+  <p id="aciklama"></p>
+  <div class="imza"><div>……………………<br>Hazırlayan</div><div>……………………<br>İşveren / yetkili</div></div>
+  <div class="satir yazdirma-yok">
+    <button type="button" id="doldur" class="ana">Boş günleri doldur</button>
+    <button type="button" id="excel">Excel indir</button>
+    <button type="button" id="yazdir">Yazdır / PDF</button>
+    <button type="button" id="sonraki">Sonraki aya geç</button>
+    <button type="button" id="yedek">Yedek indir</button>
+    <label class="dugme">Yedek yükle <input type="file" id="yukle" accept=".json" hidden></label>
+    <button type="button" id="temizle">Hepsini sil</button>
+  </div>
+</main>
+<footer class="yazdirma-yok">
+  <p>Bu araç gün ve saat sayar; bordro, SGK prim günü ya da mesai ücreti hesaplamaz.</p>
+  <p><a href="https://github.com/z00mggwp/puantaj">Kaynak kodu (MIT)</a></p>
+</footer>
+<script src="src/zip.js"></script>
+<script src="src/xlsx.js"></script>
+<script src="src/puantaj.js"></script>
+<script src="src/arayuz.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "puantaj",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=22" }
+}

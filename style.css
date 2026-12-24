@@ -1,0 +1,37 @@
+:root { color-scheme: light dark; --kenar: #8886; --vurgu: #0b6bcb; --tatil: #e8890030; --kotu: #c62828; }
+@media (prefers-color-scheme: dark) { :root { --vurgu: #6cb0ff; --kotu: #ff7b72; } }
+* { box-sizing: border-box; }
+body { font: 15px/1.45 system-ui, sans-serif; margin: 0 auto; padding: 1rem; }
+h1 { margin-bottom: 0; }
+h2 { font-size: 1.1rem; }
+a { color: var(--vurgu); }
+input, textarea, button, .dugme { font: inherit; padding: .3rem .5rem; border: 1px solid var(--kenar); border-radius: 6px; background: transparent; color: inherit; }
+button, .dugme { cursor: pointer; color: var(--vurgu); }
+button.ana { background: var(--vurgu); color: Canvas; font-weight: 600; }
+.satir { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; margin: .8rem 0; }
+.kaydir { overflow-x: auto; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid var(--kenar); padding: 0; text-align: center; font-size: .8rem; }
+th { padding: .15rem .2rem; }
+td.ad, th.ad { text-align: left; padding: 0 .4rem; white-space: nowrap; position: sticky; left: 0; background: Canvas; }
+td.toplam { padding: 0 .35rem; }
+td input { width: 2.9rem; border: 0; border-radius: 0; text-align: center; padding: .25rem 0; }
+th button { border: 0; padding: 0; width: 100%; color: inherit; font-size: inherit; }
+.tatil { background: var(--tatil); }
+td.ad button { border: 0; padding: 0 .2rem; margin-right: .2rem; }
+#hata { color: var(--kotu); }
+#aciklama { font-size: .85rem; opacity: .8; }
+.imza { display: none; }
+@media print {
+  @page { size: A4 landscape; margin: 8mm; }
+  :root { color-scheme: light; }
+  .yazdirma-yok, td.ad button { display: none !important; }
+  body { padding: 0; font-size: 9px; }
+  .kaydir { overflow: visible; }
+  table { width: 100%; }
+  th, td, th button { font-size: 7.5px; }
+  th, td.toplam, td.ad { padding: 0 1px; }
+  td input { width: 100%; min-width: 0; font-size: 7.5px; padding: 2px 0; }
+  .tatil { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .imza { display: flex; justify-content: space-between; margin-top: 2.5rem; text-align: center; }
+}
