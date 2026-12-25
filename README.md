@@ -24,8 +24,8 @@ Excel dosyasını muhasebecinize gönderin. Kurulum, üyelik ve sunucu yok: pers
 
 Ok tuşları ve Enter ile hücreler arasında gezilir.
 
-"Boş günleri doldur" yalnızca boş hücrelere yazar. Tatil işaretini sonradan değiştirirseniz daha önce
-doldurulmuş hücreler değişmez; o günü elle düzeltin.
+"Boş günleri doldur" yalnızca boş hücrelere yazar. Tatil işaretini sonradan değiştirirseniz dolu hücreler
+de güncellenir; `X` günleri `RT` yapılmadan önce size sorulur (o gün çalışan olabilir).
 
 ## Ne yapmaz
 

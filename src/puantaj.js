@@ -63,12 +63,21 @@
     return t;
   }
 
+  /* Bir gün resmi tatil yapıldığında ya da tatillikten çıkarıldığında dolu hücreyi uyarlar. */
+  function tatilUyarla(yil, ay, g, tatilMi, gunler) {
+    const h = gunler[g];
+    if (!h) return gunler;
+    if (tatilMi && h.kod === 'X' && !h.mesai) return { ...gunler, [g]: { kod: 'RT', mesai: 0 } };
+    if (!tatilMi && h.kod === 'RT') return { ...gunler, [g]: { kod: pazarMi(yil, ay, g) ? 'HT' : 'X', mesai: h.mesai } };
+    return gunler;
+  }
+
   const SUTUNLAR = [
     ['calisilan', 'Çalışılan'], ['ht', 'Hafta tat.'], ['rt', 'Resmi tat.'], ['yillik', 'Yıllık izin'], ['mazeret', 'Mazeret'],
     ['rapor', 'Rapor'], ['ucretsiz', 'Ücretsiz'], ['devamsiz', 'Devamsız'], ['tatildeCalisma', 'Tatilde çalışma'], ['mesai', 'Mesai (saat)'],
   ];
 
-  const api = { KODLAR, SUTUNLAR, gunSayisi, pazarMi, sabitTatiller, hucreOku, hucreYaz, doldur, topla };
+  const api = { KODLAR, SUTUNLAR, gunSayisi, pazarMi, sabitTatiller, hucreOku, hucreYaz, doldur, topla, tatilUyarla };
   if (typeof module !== 'undefined') module.exports = api;
   else (root.PU = root.PU || {}).puantaj = api;
 })(this);

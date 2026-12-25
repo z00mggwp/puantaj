@@ -67,7 +67,13 @@
       const d = el('button', { type: 'button', title: 'Resmi tatil olarak işaretle' }, String(g), el('br'), gunAdi(g));
       d.setAttribute('aria-pressed', s.tatiller.includes(g));
       d.addEventListener('click', () => {
-        s.tatiller = s.tatiller.includes(g) ? s.tatiller.filter((x) => x !== g) : [...s.tatiller, g];
+        const tatil = !s.tatiller.includes(g);
+        s.tatiller = tatil ? [...s.tatiller, g] : s.tatiller.filter((x) => x !== g);
+        const degisecek = s.kisiler.filter((k) => P.tatilUyarla(s.yil, s.ay, g, tatil, k.gunler) !== k.gunler);
+        // Tatil yapılan günde çalışan da olabilir; X'i RT'ye çevirmeden önce sorulur.
+        if (degisecek.length && (!tatil || confirm(`${g}. gün X yazılı ${degisecek.length} kişi RT olsun mu? O gün çalıştılarsa İptal'e basın.`))) {
+          for (const k of degisecek) k.gunler = P.tatilUyarla(s.yil, s.ay, g, tatil, k.gunler);
+        }
         ciz();
       });
       basliklar.push(el('th', { className: tatilMi(g) ? 'tatil' : '' }, d));
